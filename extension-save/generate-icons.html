@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Extension Icon Generator</h2>
+  <p>Right-click on each canvas and "Save image as..." to save the icons</p>
+  
+  <div>
+    <h3>16x16</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+  </div>
+  
+  <div>
+    <h3>48x48</h3>
+    <canvas id="icon48" width="48" height="48"></canvas>
+  </div>
+  
+  <div>
+    <h3>128x128</h3>
+    <canvas id="icon128" width="128" height="128"></canvas>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#2196F3');
+      gradient.addColorStop(1, '#1976D2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // Draw clipboard icon
+      ctx.fillStyle = 'white';
+      const iconSize = size * 0.6;
+      const x = (size - iconSize) / 2;
+      const y = (size - iconSize) / 2;
+      
+      // Clipboard body
+      ctx.fillRect(x, y + iconSize * 0.15, iconSize, iconSize * 0.85);
+      
+      // Clipboard clip
+      const clipWidth = iconSize * 0.5;
+      const clipHeight = iconSize * 0.15;
+      ctx.fillRect(x + (iconSize - clipWidth) / 2, y, clipWidth, clipHeight * 1.5);
+      
+      // Draw checkmark
+      ctx.strokeStyle = '#2196F3';
+      ctx.lineWidth = Math.max(2, size / 20);
+      ctx.beginPath();
+      ctx.moveTo(x + iconSize * 0.25, y + iconSize * 0.5);
+      ctx.lineTo(x + iconSize * 0.4, y + iconSize * 0.65);
+      ctx.lineTo(x + iconSize * 0.75, y + iconSize * 0.35);
+      ctx.stroke();
+    }
+    
+    drawIcon('icon16', 16);
+    drawIcon('icon48', 48);
+    drawIcon('icon128', 128);
+  </script>
+</body>
+</html>
